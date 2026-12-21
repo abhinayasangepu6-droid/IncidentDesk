@@ -159,7 +159,13 @@ Configure the test MongoDB connection according to the server test configuration
 
 
 
+\## Screenshots
+
+
+
 \### Dashboard
+
+
 
 !\[IncidentDesk Dashboard](screenshots/Dashboard.png)
 
@@ -167,11 +173,15 @@ Configure the test MongoDB connection according to the server test configuration
 
 \### Create Incident
 
+
+
 !\[Adding an Incident](screenshots/Adding%20incident.png)
 
 
 
 \### Update Incident
+
+
 
 !\[Updating an Incident](screenshots/updating%20incident.png)
 
@@ -179,11 +189,15 @@ Configure the test MongoDB connection according to the server test configuration
 
 \### Delete Incident
 
+
+
 !\[Deleting an Incident](screenshots/Deleting%20incident.png)
 
 
 
 \### Severity
+
+
 
 !\[Severity Levels](screenshots/severity.png)
 
@@ -191,18 +205,31 @@ Configure the test MongoDB connection according to the server test configuration
 
 \### Search Incidents
 
+
+
 !\[Searching Incidents](screenshots/Searching.png)
 
 
 
 \### Pagination
 
-!\[Multi-page Support](screenshots/multi%20page%20support.png)Known Limitations
 
-* No authentication or user accounts.
-* Assignee is currently free text and is not linked to user accounts.
-* No real-time incident updates.
-* Test execution requires a configured MongoDB test database.
+
+!\[Multi-page Support](screenshots/multi%20page%20support.png)
+
+
+
+\## Known Limitations
+
+
+
+\- No authentication or user accounts.
+
+\- Assignee is currently free text and is not linked to user accounts.
+
+\- No real-time incident updates.
+
+\- Test execution requires a configured MongoDB test database.
 
 ## AI Development Experience
 
