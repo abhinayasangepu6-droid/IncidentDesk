@@ -10,30 +10,30 @@ IncidentDesk provides a centralized dashboard where teams can create, manage, se
 
 ## Features
 
-- Create, view, edit, and delete incidents (CRUD operations).
-- Set severity levels: Low, Medium, High, and Critical.
-- Track incident statuses: Open, Investigating, and Resolved.
-- Assign incidents to team members.
-- Search incidents by title or service.
-- Filter incidents by status and severity.
-- Paginated incident listing.
-- Dashboard statistics showing Open, Investigating, and Resolved incidents.
-- Frontend and backend validation.
-- Centralized error handling with JSON responses.
-- MongoDB database integration.
+* Create, view, edit, and delete incidents (CRUD operations).
+* Set severity levels: Low, Medium, High, and Critical.
+* Track incident statuses: Open, Investigating, and Resolved.
+* Assign incidents to team members.
+* Search incidents by title or service.
+* Filter incidents by status and severity.
+* Paginated incident listing.
+* Dashboard statistics showing Open, Investigating, and Resolved incidents.
+* Frontend and backend validation.
+* Centralized error handling with JSON responses.
+* MongoDB database integration.
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| React 18 | Frontend |
-| Vite | Frontend development server |
-| Node.js | Backend runtime |
-| Express.js | REST API |
-| MongoDB | Database |
-| Mongoose | MongoDB object modelling |
-| Jest | Backend testing |
-| Supertest | API testing |
+|Technology|Purpose|
+|-|-|
+|React 18|Frontend|
+|Vite|Frontend development server|
+|Node.js|Backend runtime|
+|Express.js|REST API|
+|MongoDB|Database|
+|Mongoose|MongoDB object modelling|
+|Jest|Backend testing|
+|Supertest|API testing|
 
 ## Project Architecture
 
@@ -83,14 +83,14 @@ incidentdesk/
 
 ## REST API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/incidents` | Get all incidents |
-| GET | `/api/incidents/stats` | Get dashboard statistics |
-| GET | `/api/incidents/:id` | Get a specific incident |
-| POST | `/api/incidents` | Create an incident |
-| PUT | `/api/incidents/:id` | Update an incident |
-| DELETE | `/api/incidents/:id` | Delete an incident |
+|Method|Endpoint|Description|
+|-|-|-|
+|GET|`/api/incidents`|Get all incidents|
+|GET|`/api/incidents/stats`|Get dashboard statistics|
+|GET|`/api/incidents/:id`|Get a specific incident|
+|POST|`/api/incidents`|Create an incident|
+|PUT|`/api/incidents/:id`|Update an incident|
+|DELETE|`/api/incidents/:id`|Delete an incident|
 
 The incident listing endpoint supports search, filtering, and pagination.
 
@@ -98,19 +98,19 @@ The incident listing endpoint supports search, filtering, and pagination.
 
 ### Prerequisites
 
-- Node.js 18 or later
-- npm
-- MongoDB local installation or MongoDB Atlas account
-- Git
+* Node.js 18 or later
+* npm
+* MongoDB local installation or MongoDB Atlas account
+* Git
 
-### 1. Clone the repository
+### 1\. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd incidentdesk
-```
+git clone https://github.com/abhinayasangepu6-droid/IncidentDesk.git
 
-### 2. Backend setup
+cd IncidentDesk```
+
+### 2\. Backend setup
 
 ```powershell
 cd server
@@ -122,7 +122,7 @@ Configure the MongoDB connection string in `server/.env`.
 
 ```env
 PORT=5000
-MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+MONGO\_URI=YOUR\_MONGODB\_CONNECTION\_STRING
 ```
 
 Start the backend:
@@ -133,7 +133,7 @@ npm run dev
 
 Backend runs at `http://localhost:5000`.
 
-### 3. Frontend setup
+### 3\. Frontend setup
 
 Open another terminal:
 
@@ -159,18 +159,18 @@ Configure the test MongoDB connection according to the server test configuration
 
 Screenshots of the working application will be added here.
 
-- Dashboard
-- Create incident form
-- Incident listing
-- Search and filtering
-- Incident status updates
+* Dashboard
+* Create incident form
+* Incident listing
+* Search and filtering
+* Incident status updates
 
 ## Known Limitations
 
-- No authentication or user accounts.
-- Assignee is currently free text and is not linked to user accounts.
-- No real-time incident updates.
-- Test execution requires a configured MongoDB test database.
+* No authentication or user accounts.
+* Assignee is currently free text and is not linked to user accounts.
+* No real-time incident updates.
+* Test execution requires a configured MongoDB test database.
 
 ## AI Development Experience
 
@@ -178,9 +178,10 @@ This section will document the actual use of Code0 during development.
 
 For each task, document:
 
-- The task given to Code0.
-- How Code0 assisted.
-- What was independently reviewed and tested.
-- The final outcome.
+* The task given to Code0.
+* How Code0 assisted.
+* What was independently reviewed and tested.
+* The final outcome.
 
 Only tasks actually performed using Code0 will be included here.
+
