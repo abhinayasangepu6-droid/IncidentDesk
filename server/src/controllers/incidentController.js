@@ -2,19 +2,32 @@ const Incident = require('../models/Incident');
 const { SEVERITIES, STATUSES } = require('../models/Incident');
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const isPlainObject = (value) => value !== null && typeof value === 'object'
+  && !Array.isArray(value)
+  && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 
 // Only allow these fields from the client (prevents mass-assignment of other fields)
 const pick = (body) => {
+  if (!isPlainObject(body)) return {};
   const allowed = ['title', 'description', 'service', 'severity', 'status', 'assignee'];
   return Object.fromEntries(Object.entries(body).filter(([k]) => allowed.includes(k)));
+};
+
+const parsePositiveInteger = (value) => {
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value)) return null;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) ? parsed : null;
 };
 
 // GET /api/incidents?status=&severity=&search=&page=&limit=
 exports.getIncidents = async (req, res, next) => {
   try {
     const { status, severity, search } = req.query;
-    const page = Math.max(parseInt(req.query.page) || 1, 1);
-    const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
+    const page = req.query.page === undefined ? 1 : parsePositiveInteger(req.query.page);
+    const requestedLimit = req.query.limit === undefined ? 10 : parsePositiveInteger(req.query.limit);
+    if (page === null) return res.status(400).json({ message: 'Invalid page value' });
+    if (requestedLimit === null) return res.status(400).json({ message: 'Invalid limit value' });
+    const limit = Math.min(requestedLimit, 50);
 
     const filter = {};
     if (status) {
@@ -26,8 +39,13 @@ exports.getIncidents = async (req, res, next) => {
       filter.severity = severity;
     }
     if (search) {
+      if (typeof search !== 'string' || search.length > 100) {
+        return res.status(400).json({ message: 'Invalid search value' });
+      }
       const rx = new RegExp(escapeRegex(search), 'i');
       filter.$or = [{ title: rx }, { service: rx }];
+    } else if (search !== undefined && typeof search !== 'string') {
+      return res.status(400).json({ message: 'Invalid search value' });
     }
 
     const [data, total] = await Promise.all([
@@ -66,6 +84,7 @@ exports.getIncident = async (req, res, next) => {
 exports.createIncident = async (req, res, next) => {
   try {
     const payload = pick(req.body);
+    if (!isPlainObject(req.body)) return res.status(400).json({ message: 'Request body must be a JSON object' });
     if (payload.status === 'resolved') payload.resolvedAt = new Date();
     const incident = await Incident.create(payload);
     res.status(201).json(incident);
@@ -77,6 +96,10 @@ exports.createIncident = async (req, res, next) => {
 exports.updateIncident = async (req, res, next) => {
   try {
     const payload = pick(req.body);
+    if (!isPlainObject(req.body)) return res.status(400).json({ message: 'Request body must be a JSON object' });
+    if (Object.keys(payload).length === 0) {
+      return res.status(400).json({ message: 'Update must include at least one supported field' });
+    }
     // Keep resolvedAt consistent with status
     if (payload.status === 'resolved') payload.resolvedAt = new Date();
     else if (payload.status) payload.resolvedAt = null;

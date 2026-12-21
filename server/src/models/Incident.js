@@ -26,11 +26,37 @@ const incidentSchema = new mongoose.Schema(
     },
     severity: { type: String, enum: SEVERITIES, default: 'medium' },
     status: { type: String, enum: STATUSES, default: 'open' },
-    assignee: { type: String, trim: true, default: '' },
+    assignee: { type: String, trim: true, maxlength: [100, 'Assignee cannot exceed 100 characters'], default: '' },
     resolvedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );
+
+incidentSchema.pre('validate', function maintainResolvedAt() {
+  if (this.status === 'resolved') {
+    if (!this.resolvedAt) this.resolvedAt = new Date();
+  } else {
+    this.resolvedAt = null;
+  }
+});
+
+const maintainResolvedAtInQuery = function maintainResolvedAtInQuery() {
+  const update = this.getUpdate();
+  if (!update || typeof update !== 'object') return;
+
+  const status = update.$set && update.$set.status !== undefined
+    ? update.$set.status
+    : update.status;
+  if (status === undefined) return;
+
+  update.$set = update.$set || {};
+  update.$set.resolvedAt = status === 'resolved' ? new Date() : null;
+  this.setUpdate(update);
+};
+
+incidentSchema.pre('findOneAndUpdate', maintainResolvedAtInQuery);
+incidentSchema.pre('updateOne', maintainResolvedAtInQuery);
+incidentSchema.pre('updateMany', maintainResolvedAtInQuery);
 
 module.exports = mongoose.model('Incident', incidentSchema);
 module.exports.SEVERITIES = SEVERITIES;
