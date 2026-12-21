@@ -157,15 +157,47 @@ Configure the test MongoDB connection according to the server test configuration
 
 ## Screenshots
 
-Screenshots of the working application will be added here.
 
-* Dashboard
-* Create incident form
-* Incident listing
-* Search and filtering
-* Incident status updates
 
-## Known Limitations
+\### Dashboard
+
+!\[IncidentDesk Dashboard](screenshots/Dashboard.png)
+
+
+
+\### Create Incident
+
+!\[Adding an Incident](screenshots/Adding%20incident.png)
+
+
+
+\### Update Incident
+
+!\[Updating an Incident](screenshots/updating%20incident.png)
+
+
+
+\### Delete Incident
+
+!\[Deleting an Incident](screenshots/Deleting%20incident.png)
+
+
+
+\### Severity
+
+!\[Severity Levels](screenshots/severity.png)
+
+
+
+\### Search Incidents
+
+!\[Searching Incidents](screenshots/Searching.png)
+
+
+
+\### Pagination
+
+!\[Multi-page Support](screenshots/multi%20page%20support.png)Known Limitations
 
 * No authentication or user accounts.
 * Assignee is currently free text and is not linked to user accounts.
