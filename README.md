@@ -158,64 +158,26 @@ Configure the test MongoDB connection according to the server test configuration
 ## Screenshots
 
 
+### Dashboard
+![IncidentDesk Dashboard](screenshots/Dashboard.png)
 
-\## Screenshots
+### Create Incident
+![Adding an Incident](screenshots/Adding%20incident.png)
 
+### Update Incident
+![Updating an Incident](screenshots/updating%20incident.png)
 
+### Delete Incident
+![Deleting an Incident](screenshots/Deleting%20incident.png)
 
-\### Dashboard
+### Severity
+![Severity Levels](screenshots/severity.png)
 
+### Search Incidents
+![Searching Incidents](screenshots/Searching.png)
 
-
-!\[IncidentDesk Dashboard](screenshots/Dashboard.png)
-
-
-
-\### Create Incident
-
-
-
-!\[Adding an Incident](screenshots/Adding%20incident.png)
-
-
-
-\### Update Incident
-
-
-
-!\[Updating an Incident](screenshots/updating%20incident.png)
-
-
-
-\### Delete Incident
-
-
-
-!\[Deleting an Incident](screenshots/Deleting%20incident.png)
-
-
-
-\### Severity
-
-
-
-!\[Severity Levels](screenshots/severity.png)
-
-
-
-\### Search Incidents
-
-
-
-!\[Searching Incidents](screenshots/Searching.png)
-
-
-
-\### Pagination
-
-
-
-!\[Multi-page Support](screenshots/multi%20page%20support.png)
+### Pagination
+![Multi-page Support](screenshots/multi%20page%20support.png)
 
 
 
