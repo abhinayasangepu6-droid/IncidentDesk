@@ -1,162 +1,158 @@
 # IncidentDesk
 
-A MERN-stack incident management application designed for DevOps and support teams. It helps teams record service incidents, assign owners, set severity levels, and track incident status from Open to Investigating to Resolved.
+A MERN-stack incident management application designed for DevOps and
+support teams. It helps teams record service incidents, assign owners,
+set severity levels, and track incident status from Open to
+Investigating to Resolved.
 
 ## Problem Statement
 
-Small engineering and support teams sometimes track service issues through chat messages or spreadsheets. This makes it difficult to maintain incident history and understand which issues are still unresolved.
+Small engineering and support teams sometimes track service issues
+through chat messages or spreadsheets. This makes it difficult to
+maintain incident history and understand which issues are still
+unresolved.
 
-IncidentDesk provides a centralized dashboard where teams can create, manage, search, filter, and track incidents.
+IncidentDesk provides a centralized dashboard where teams can create,
+manage, search, filter, and track incidents.
 
 ## Features
 
-* Create, view, edit, and delete incidents (CRUD operations).
-* Set severity levels: Low, Medium, High, and Critical.
-* Track incident statuses: Open, Investigating, and Resolved.
-* Assign incidents to team members.
-* Search incidents by title or service.
-* Filter incidents by status and severity.
-* Paginated incident listing.
-* Dashboard statistics showing Open, Investigating, and Resolved incidents.
-* Frontend and backend validation.
-* Centralized error handling with JSON responses.
-* MongoDB database integration.
+-   Create, view, edit, and delete incidents (CRUD operations).
+-   Set severity levels: Low, Medium, High, and Critical.
+-   Track incident statuses: Open, Investigating, and Resolved.
+-   Assign incidents to team members.
+-   Search incidents by title or service.
+-   Filter incidents by status and severity.
+-   Paginated incident listing.
+-   Dashboard statistics showing incident status information.
+-   Input validation and error handling.
+-   Persistent data storage using MongoDB.
 
-## Technology Stack
+## Tech Stack
 
-|Technology|Purpose|
-|-|-|
-|React 18|Frontend|
-|Vite|Frontend development server|
-|Node.js|Backend runtime|
-|Express.js|REST API|
-|MongoDB|Database|
-|Mongoose|MongoDB object modelling|
-|Jest|Backend testing|
-|Supertest|API testing|
+  Technology      Purpose
+  --------------- -------------------------------------
+  React           Frontend user interface
+  Vite            Frontend development and build tool
+  Node.js         Backend runtime
+  Express.js      REST API development
+  MongoDB Atlas   Cloud database
+  Mongoose        MongoDB object modelling
+  Jest            Backend testing
+  Supertest       API endpoint testing
 
-## Project Architecture
+## Project Structure
 
-```text
-incidentdesk/
-│
+``` text
+IncidentDesk/
 ├── client/
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── IncidentForm.jsx
-│   │   │   └── IncidentList.jsx
-│   │   ├── api.js
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── styles.css
-│   └── package.json
-│
+│   ├── package.json
+│   └── vite.config.js
 ├── server/
 │   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js
-│   │   ├── models/
-│   │   │   └── Incident.js
 │   │   ├── controllers/
-│   │   │   └── incidentController.js
-│   │   ├── routes/
-│   │   │   └── incidentRoutes.js
 │   │   ├── middleware/
-│   │   ├── tests/
-│   │   │   └── incident.test.js
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
-│
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── app.js
+│   ├── tests/
+│   ├── package.json
+│   └── .env.example
+├── screenshots/
+├── .gitignore
 └── README.md
 ```
 
-### How It Works
+## How It Works
 
-1. The user interacts with the React frontend.
-2. The frontend sends HTTP requests using the API module.
-3. Express.js receives the requests through API routes.
-4. Controllers process the requests.
-5. Mongoose communicates with MongoDB.
-6. The server returns JSON responses to the frontend.
+1.  Users create incidents by entering the incident title, service name,
+    severity, and other required details.
+2.  Incidents are stored in MongoDB.
+3.  Users view and manage incidents through the dashboard.
+4.  Incidents can be assigned to team members.
+5.  Users update incident status as the issue progresses.
+6.  Search and filters help users find specific incidents.
+7.  Dashboard statistics provide an overview of incident statuses.
 
-## REST API Endpoints
+## API Endpoints
 
-|Method|Endpoint|Description|
-|-|-|-|
-|GET|`/api/incidents`|Get all incidents|
-|GET|`/api/incidents/stats`|Get dashboard statistics|
-|GET|`/api/incidents/:id`|Get a specific incident|
-|POST|`/api/incidents`|Create an incident|
-|PUT|`/api/incidents/:id`|Update an incident|
-|DELETE|`/api/incidents/:id`|Delete an incident|
+The backend provides REST API endpoints for incident management.
 
-The incident listing endpoint supports search, filtering, and pagination.
+  Method   Endpoint               Description
+  -------- ---------------------- ----------------------------
+  GET      `/api/incidents`       Retrieve incidents
+  POST     `/api/incidents`       Create a new incident
+  GET      `/api/incidents/:id`   Retrieve an incident by ID
+  PUT      `/api/incidents/:id`   Update an incident
+  DELETE   `/api/incidents/:id`   Delete an incident
 
 ## Installation and Setup
 
 ### Prerequisites
 
-* Node.js 18 or later
-* npm
-* MongoDB local installation or MongoDB Atlas account
-* Git
+-   Node.js and npm
+-   MongoDB Atlas account or local MongoDB installation
+-   Git
 
-### 1\. Clone the repository
+### 1. Clone the Repository
 
-```bash
+``` bash
 git clone https://github.com/abhinayasangepu6-droid/IncidentDesk.git
+cd IncidentDesk
+```
 
-cd IncidentDesk```
+### 2. Backend Setup
 
-### 2\. Backend setup
-
-```powershell
+``` bash
 cd server
 npm install
-Copy-Item .env.example .env
 ```
 
-Configure the MongoDB connection string in `server/.env`.
+Create a `.env` file inside the `server` folder and add:
 
-```env
+``` env
 PORT=5000
-MONGO\_URI=YOUR\_MONGODB\_CONNECTION\_STRING
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
 ```
 
-Start the backend:
+Replace `YOUR_MONGODB_CONNECTION_STRING` with your MongoDB connection
+string.
 
-```bash
+Start the backend server:
+
+``` bash
 npm run dev
 ```
 
-Backend runs at `http://localhost:5000`.
+### 3. Frontend Setup
 
-### 3\. Frontend setup
+Open another terminal from the project root:
 
-Open another terminal:
-
-```powershell
+``` bash
 cd client
 npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`.
+The frontend development server runs at `http://localhost:5173`.
 
-## Running Tests
+The backend server runs at `http://localhost:5000`.
 
-From the server directory:
+## Testing
 
-```bash
-npm test
+Backend tests are written using Jest and Supertest.
+
+Run the backend test suite from the `server` directory:
+
+``` bash
+npm test -- --runTestsByPath tests/incident.test.js
 ```
 
-Configure the test MongoDB connection according to the server test configuration before running the tests.
+**Test Result:** All 23 backend tests passed during independent test
+execution.
 
 ## Screenshots
-
 
 ### Dashboard
 ![IncidentDesk Dashboard](screenshots/Dashboard.png)
@@ -179,30 +175,76 @@ Configure the test MongoDB connection according to the server test configuration
 ### Pagination
 ![Multi-page Support](screenshots/multi%20page%20support.png)
 
+## Known Limitations
 
+-   The application does not currently include user authentication or
+    role-based access control.
+-   Incident creation and management are performed manually.
+-   It does not automatically monitor infrastructure or detect
+    incidents.
 
-\## Known Limitations
+## AI Development Experience (Code0)
 
+Code0 was used as an AI-assisted development tool to analyze, review,
+and improve the IncidentDesk backend.
 
+### 1. Backend Request Validation and Error Handling
 
-\- No authentication or user accounts.
+-   **Task:** Review and improve request body validation and error
+    handling.
+-   **Code0 Assistance:** Implemented safer handling of malformed JSON,
+    oversized payloads, null values, arrays, and invalid request body
+    types.
+-   **Independent Review:** Reviewed the changes in `server/src/app.js`
+    and `server/src/middleware/errorHandler.js`.
+-   **Outcome:** Improved handling of invalid requests with appropriate
+    HTTP error responses.
 
-\- Assignee is currently free text and is not linked to user accounts.
+### 2. Incident Controller Validation
 
-\- No real-time incident updates.
+-   **Task:** Identify and fix validation issues in the incident
+    controller.
+-   **Code0 Assistance:** Improved request body checks, empty and
+    unknown-only update handling, pagination validation, and search
+    input length validation.
+-   **Independent Review:** Reviewed the changes in
+    `server/src/controllers/incidentController.js`.
+-   **Outcome:** Improved API input validation while preserving valid
+    CRUD operations.
 
-\- Test execution requires a configured MongoDB test database.
+### 3. MongoDB Schema and Data Consistency
 
-## AI Development Experience
+-   **Task:** Improve incident model validation and maintain resolved
+    timestamp consistency.
+-   **Code0 Assistance:** Added a 100-character maximum for the assignee
+    field and implemented status-based `resolvedAt` consistency for
+    document saves and query updates.
+-   **Independent Review:** Reviewed the changes in
+    `server/src/models/Incident.js`.
+-   **Outcome:** Improved data validation and consistency when incidents
+    are resolved or reopened.
 
-This section will document the actual use of Code0 during development.
+### 4. Backend Regression and Edge-Case Testing
 
-For each task, document:
+-   **Task:** Add tests for the backend validation improvements.
+-   **Code0 Assistance:** Added regression tests covering malformed
+    JSON, invalid request bodies, empty updates, pagination, search,
+    assignee validation, and resolved timestamp behaviour.
+-   **Independent Testing:** Executed the Jest and Supertest test suite
+    separately.
+-   **Outcome:** All 23 backend tests passed.
 
-* The task given to Code0.
-* How Code0 assisted.
-* What was independently reviewed and tested.
-* The final outcome.
+### Additional Code0 Usage
 
-Only tasks actually performed using Code0 will be included here.
+Code0 was also used to analyze the project architecture and review
+backend APIs for potential bugs, security concerns, incorrect HTTP
+status codes, and missing validations. The findings helped identify
+areas for improvement in the backend implementation.
 
+**Note:** Code0 assisted with implementation and test creation. The
+final test execution and verification of all 23 passing tests were
+performed independently.
+
+## Repository
+
+GitHub: https://github.com/abhinayasangepu6-droid/IncidentDesk
